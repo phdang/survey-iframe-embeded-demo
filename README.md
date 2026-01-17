@@ -1,30 +1,39 @@
 # ☀️ Morning Habits Survey Hub
 
-Dự án này là một trang web giao diện đơn giản nhằm khuyến khích người dùng chia sẻ thói quen ăn sáng và hoạt động buổi sáng của họ. Hệ thống cho phép quản trị viên nhúng trực tiếp bất kỳ biểu mẫu khảo sát nào từ bên thứ ba (Google Forms, SurveyMonkey, Typeform,...) một cách linh hoạt.
+Dự án là một nền tảng Web tĩnh (Static Web) cho phép quản trị viên nhúng nhanh các biểu mẫu khảo sát (Google Forms, Typeform,...) và tạo liên kết rút gọn để chia sẻ nhanh chóng. Trang web được thiết kế tối ưu cho thiết bị di động và hoạt động hoàn hảo trên cả trình duyệt ẩn danh.
 
 ## ✨ Tính năng nổi bật
-* **Giao diện thu hút:** Lời chào mừng thân thiện, tối ưu cho mục đích tặng quà/may mắn.
-* **Bảng điều khiển Admin:** Cho phép dán trực tiếp URL khảo sát (Iframe) và tải ngay lập tức mà không cần sửa code.
-* **Responsive Design:** Hiển thị tốt trên cả máy tính và điện thoại di động.
-* **Tích hợp linh hoạt:** Hỗ trợ mọi nền tảng khảo sát có cung cấp liên kết web.
+* **URL nén siêu gọn:** Sử dụng thư viện `LZ-String` để nén URL khảo sát vào tham số truy vấn `?q=`, giúp link chia sẻ ngắn gọn mà không cần cơ sở dữ liệu.
+* **Chế độ ẩn danh:** Không sử dụng Cookie hay LocalStorage, đảm bảo quyền riêng tư và hoạt động mọi nơi.
+* **Giao diện quản trị thông minh:** Tự động ẩn bảng điều khiển khi người dùng truy cập qua link chia sẻ để tập trung vào khảo sát.
+* **Mobile First:** Giao diện Responsive cực tốt, hỗ trợ các thao tác chạm và chống lỗi phóng to (zoom) trên smartphone.
+* **Tương tác nhanh:** Nút Copy tích hợp icon trạng thái giúp quản trị viên thao tác chuyên nghiệp.
 
-## 🚀 Hướng dẫn sử dụng
-1. **Truy cập:** Mở trang web (Link GitHub Pages của bạn).
-2. **Cấu hình (Cho Admin):**
-   - Copy link khảo sát của bạn (Ví dụ: `https://docs.google.com/forms/d/e/.../viewform`).
-   - Dán vào ô nhập liệu ở phần "Cấu hình Khảo sát".
-   - Nhấn nút **Tải Khảo Sát**.
-3. **Thực hiện:** Đưa máy cho người dùng để họ điền thông tin và tham gia nhận thưởng.
+## 🚀 Hướng dẫn sử dụng & Trải nghiệm
+
+### 1. Dành cho Quản trị viên (Tạo link)
+1. Truy cập vào trang web của bạn trên GitHub Pages.
+2. Dán đường dẫn biểu mẫu khảo sát (ví dụ Google Forms) vào ô nhập liệu.
+3. Nhấn nút **Tải**.
+   - Khung khảo sát sẽ hiện ra bên dưới để bạn xem trước.
+   - Một **Link chia sẻ** sẽ tự động xuất hiện.
+4. Nhấn vào **biểu tượng Copy** để lấy link gửi cho người dùng hoặc tạo mã QR.
+
+### 2. Dành cho Người dùng (Trải nghiệm)
+- Khi người dùng click vào link có dạng `...github.io/?q=...`:
+  - Hệ thống tự động giải nén và nạp khảo sát.
+  - Bảng điều khiển Admin sẽ bị ẩn đi để tránh gây xao nhãng.
+  - Người dùng thực hiện khảo sát ngay trên giao diện chuyên nghiệp và nhận thông báo quà tặng.
 
 ## 🛠️ Công nghệ sử dụng
-* **HTML5:** Cấu trúc nội dung.
-* **CSS3:** Giao diện người dùng và hiệu ứng.
-* **JavaScript (ES6):** Xử lý nạp nội dung iframe động.
+* **Frontend:** HTML5, CSS3 (Flexbox/Grid), JavaScript (ES6+).
+* **Library:** [LZ-String](https://pieroxy.net/blog/pages/lz-string/index.html) (Nén dữ liệu mức cao).
+* **Icons:** Font Awesome 6.
+* **Hosting:** GitHub Pages.
 
-## 📝 Lưu ý bảo mật
-Trang web này hiện đang ở phiên bản Demo:
-- Phần nhập link khảo sát đang hiển thị công khai. 
-- Một số trang web bên thứ ba có thể chặn nhúng (X-Frame-Options), hãy đảm bảo sử dụng link "Share/Public" của các trình tạo biểu mẫu.
+## 📝 Lưu ý quan trọng
+- **X-Frame-Options:** Một số trang web chặn nhúng vào Iframe. Hãy đảm bảo bạn sử dụng link công khai (Public link) của các công cụ khảo sát.
+- **Tính bảo mật:** Vì đây là trang web tĩnh, tham số `q` chứa URL gốc ở dạng mã hóa nén. Bất kỳ ai có kiến thức kỹ thuật đều có thể giải mã ngược lại để xem URL gốc.
 
 ---
-*Created by [phdang] - 2026*
+*Phát triển bởi **phdang** - 2026*

@@ -5,34 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Khảo Sát Thói Quen Buổi Sáng</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>☀️ Khảo Sát Thói Quen Buổi Sáng</h1>
-            <p>Hoàn thành để nhận ngay cơ hội may mắn!</p>
+        <header id="mainHeader">
+            <h1>☀️ Khởi Đầu Ngày Mới</h1>
+            <p>Chia sẻ thói quen để nhận quà may mắn</p>
         </header>
 
         <div class="admin-panel" id="adminPanel">
-            <h3>Cấu hình Khảo sát</h3>
             <div class="input-group">
-                <input type="text" id="surveyUrl" placeholder="Dán link Google Form/Survey vào đây...">
-                <button onclick="generateShortLink()">Tạo & Tải</button>
+                <input type="text" id="surveyUrl" placeholder="Dán link khảo sát tại đây...">
+                <button onclick="processSurvey()">Tải</button>
             </div>
             
-            <div id="shareArea" style="display:none; margin-top: 15px;">
-                <p style="font-size: 0.85em; color: #e67e22; font-weight: bold;">Link chia sẻ của bạn:</p>
-                <div class="input-group">
+            <div id="shareArea" class="share-area">
+                <div class="share-box">
                     <input type="text" id="shareLink" readonly>
-                    <button onclick="copyLink()" style="background-color: #3498db;">Copy</button>
+                    <button onclick="copyLink()" id="copyBtn"><i class="fas fa-copy"></i></button>
                 </div>
             </div>
         </div>
 
         <div id="surveyContainer" class="survey-container">
             <div class="placeholder-text" id="statusText">
-                <p>Đang chờ cấu hình khảo sát...</p>
+                <p><i class="fas fa-info-circle"></i> Vui lòng nhập link khảo sát để bắt đầu</p>
             </div>
             <iframe id="surveyFrame" src="" frameborder="0" allowfullscreen></iframe>
         </div>
