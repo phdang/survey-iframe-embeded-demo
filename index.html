@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khảo Sát Thói Quen Buổi Sáng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>☀️ Khởi Đầu Ngày Mới Cùng Chúng Tôi</h1>
+            <p>Chia sẻ thói quen ăn sáng của bạn để có cơ hội nhận <strong>phần quà hấp dẫn!</strong></p>
+        </header>
+
+        <div class="admin-panel">
+            <h3>Cấu hình Khảo sát (Dành cho Admin)</h3>
+            <div class="input-group">
+                <input type="text" id="surveyUrl" placeholder="Dán link iframe hoặc link khảo sát vào đây...">
+                <button onclick="loadSurvey()">Tải Khảo Sát</button>
+            </div>
+        </div>
+
+        <div id="surveyContainer" class="survey-container">
+            <div class="placeholder-text">
+                <p>Vui lòng cấu hình URL khảo sát để bắt đầu.</p>
+            </div>
+            <iframe id="surveyFrame" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <footer>
+            <p>© 2026 Hệ thống khảo sát sức khỏe cộng đồng</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
